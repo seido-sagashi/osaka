@@ -6,7 +6,13 @@
 <!-- 安全のための設定：このページから外部へ通信しない・外部の部品を読み込まない -->
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' file: 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'none'; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'; frame-src 'none'">
 <meta name="referrer" content="no-referrer">
-<title>使える制度さがし（試作版）</title>
+<title>使える制度さがし（大阪府版・試作版）</title>
+<meta name="description" content="大阪府の43市町村に対応。4つの質問に答えると、使える可能性のある給付金・助成・相談窓口が分かります。個人情報は聞きません。役所の公式サイトではなく、公式ページをもとに個人がまとめたものです。">
+<meta property="og:type" content="website">
+<meta property="og:title" content="使える制度さがし（大阪府版・試作版）">
+<meta property="og:description" content="大阪府の43市町村に対応。4つの質問に答えると、使える可能性のある給付金・助成・相談窓口が分かります。個人情報は聞きません。">
+<meta property="og:url" content="https://seido-sagashi.github.io/osaka/">
+<meta name="twitter:card" content="summary">
 <style>
   :root {
     --bg: #f6f4ee; --card: #ffffff; --ink: #1d2a2c; --muted: #58666a; --line: #dedad0;
@@ -107,6 +113,7 @@
     <span class="trial">試作版・内容確認中</span>
     <h1>使える制度さがし</h1>
     <p>4つの質問に答えると、あなたが使える可能性のある給付金・助成・相談窓口が分かります。入力した内容はどこにも送られず、保存もされません。</p>
+    <p>大阪府の43市町村に対応しています。このページは役所の公式サイトではありません。国・大阪府・市町村の公式ページをもとに、個人がまとめたものです。</p>
   </header>
 
   <section class="q" aria-labelledby="q1">
@@ -148,9 +155,10 @@
   <section class="about">
     <h2>使う前に知っておいてほしいこと</h2>
     <ul>
+      <li>このページは、役所が作った公式サイトではありません。公式ページをもとに個人がまとめたもので、すべての制度を載せているわけではありません。</li>
       <li>ここに出るのは「対象になる可能性がある制度」です。実際に受けられるかどうかは、所得などの細かい条件で決まります。必ず窓口や公式ページで確かめてください。</li>
       <li>制度の内容や金額は年度ごとに変わります。<span id="asof"></span></li>
-      <li>「内容確認中」と付いた制度は、金額や条件の確認がまだ終わっていません。</li>
+      <li>内容は公式ページをもとに確かめていますが、古くなっていたり、読み違えていたりする場合があります。「内容確認中」と付いた制度は、金額や条件の確認がまだ終わっていません。</li>
       <li>窓口や電話では、制度の名前を伝えて「これについて聞きたい」と言うと話が早く進みます。</li>
     </ul>
     <h2>安全について</h2>
