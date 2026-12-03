@@ -6,12 +6,12 @@
 <!-- 安全のための設定：このページから外部へ通信しない・外部の部品を読み込まない -->
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' file: 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'none'; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'; frame-src 'none'">
 <meta name="referrer" content="no-referrer">
-<title>使える制度さがし（大阪府版・試作版）</title>
-<meta name="description" content="大阪府の43市町村に対応。4つの質問に答えると、使える可能性のある給付金・助成・相談窓口が分かります。個人情報は聞きません。役所の公式サイトではなく、公式ページをもとに個人がまとめたものです。">
+<title>使える制度さがし（大阪府・東京23区／試作版）</title>
+<meta name="description" content="大阪府の43市町村と東京23区に対応。4つの質問に答えると、使える可能性のある給付金・助成・相談窓口が分かります。個人情報は聞きません。役所の公式サイトではなく、公式ページをもとに個人がまとめたものです。">
 <meta property="og:type" content="website">
-<meta property="og:title" content="使える制度さがし（大阪府版・試作版）">
-<meta property="og:description" content="大阪府の43市町村に対応。4つの質問に答えると、使える可能性のある給付金・助成・相談窓口が分かります。個人情報は聞きません。">
-<meta property="og:url" content="https://seido-sagashi.github.io/osaka/">
+<meta property="og:title" content="使える制度さがし（大阪府・東京23区／試作版）">
+<meta property="og:description" content="大阪府の43市町村と東京23区に対応。4つの質問に答えると、使える可能性のある給付金・助成・相談窓口が分かります。個人情報は聞きません。">
+<meta property="og:url" content="https://seido-sagashi.github.io/">
 <meta name="twitter:card" content="summary">
 <style>
   :root {
@@ -78,6 +78,7 @@
   .b-kuni { color: var(--kuni); } .b-fu { color: var(--fu); } .b-shi { color: var(--shi); }
   .b-kind { color: var(--accent); background: var(--accent-soft); border-color: transparent; }
   .b-end { color: var(--end); }
+  .b-dan { font-weight: 700; }
   .b-check { color: var(--warn-ink); background: var(--warn-bg); border-color: transparent; }
   .sum { color: var(--muted); font-size: .95rem; display: block; }
   .body { padding: 2px 16px 16px; border-top: 1px dashed var(--line); }
@@ -113,12 +114,12 @@
     <span class="trial">試作版・内容確認中</span>
     <h1>使える制度さがし</h1>
     <p>4つの質問に答えると、あなたが使える可能性のある給付金・助成・相談窓口が分かります。入力した内容はどこにも送られず、保存もされません。</p>
-    <p>大阪府の43市町村に対応しています。このページは役所の公式サイトではありません。国・大阪府・市町村の公式ページをもとに、個人がまとめたものです。</p>
+    <p>大阪府の43市町村と、東京23区に対応しています。このページは役所の公式サイトではありません。国・都道府県・市区町村の公式ページをもとに、個人がまとめたものです。</p>
   </header>
 
   <section class="q" aria-labelledby="q1">
     <h2 id="q1"><span class="num">1</span>どこに住んでいますか？</h2>
-    <p class="hint">市町村によって使える制度が変わります。</p>
+    <p class="hint">市区町村によって使える制度が変わります。</p>
     <select id="city" aria-labelledby="q1"></select>
     <div id="cityNote" class="note" hidden></div>
   </section>
@@ -159,6 +160,7 @@
       <li>ここに出るのは「対象になる可能性がある制度」です。実際に受けられるかどうかは、所得などの細かい条件で決まります。必ず窓口や公式ページで確かめてください。</li>
       <li>制度の内容や金額は年度ごとに変わります。<span id="asof"></span></li>
       <li>内容は公式ページをもとに確かめていますが、古くなっていたり、読み違えていたりする場合があります。「内容確認中」と付いた制度は、金額や条件の確認がまだ終わっていません。</li>
+      <li>「団体・NPOの支援」と付いたものは、役所ではなく、地域の団体やNPO、ボランティアがやっている支援です。国・都・区の公式ページで紹介されているものだけを載せています。開く日や場所は変わりやすいので、行く前に確かめてください。</li>
       <li>窓口や電話では、制度の名前を伝えて「これについて聞きたい」と言うと話が早く進みます。</li>
     </ul>
     <h2>安全について</h2>
@@ -167,7 +169,7 @@
       <li>選んだ内容（年齢や状況）は、あなたのスマホやパソコンの中だけで使われます。どこにも送られず、ページを閉じると消えます。</li>
       <li>会員登録、ログイン、アプリのインストールは必要ありません。</li>
       <li>広告や、利用者を追跡する仕組みは入れていません。</li>
-      <li>リンクは、国・大阪府・市町村などの公式ページにだけ付けています。リンクを押すと、その公式サイトに移動します。</li>
+      <li>リンクは、国・都道府県・市区町村などの公式ページにだけ付けています。リンクを押すと、その公式サイトに移動します。</li>
       <li>このページが、お金の振り込みや暗証番号、マイナンバーを求めることはありません。もし求める画面が出たら、それはこのページではありません。すぐに閉じてください。</li>
     </ul>
   </section>
@@ -181,7 +183,11 @@
   </div>
 </div>
 
-<script src="data.js"></script>
+<!-- data:start -->
+<script src="data-kuni.js"></script>
+<script src="data-osaka.js"></script>
+<script src="data-tokyo.js"></script>
+<!-- data:end -->
 <script>
 (function () {
   "use strict";
@@ -315,11 +321,11 @@
   function allSchemes() {
     var p = D["都道府県"][state.pref];
     var out = [];
-    D["国"]["制度"].forEach(function (s) { out.push({ s: s, level: "国", cls: "b-kuni" }); });
+    D["国"]["制度"].forEach(function (s) { out.push({ s: s, level: "国", cls: "b-kuni", date: D["国"]["確認日"] }); });
     if (state.city) {
-      p["制度"].forEach(function (s) { out.push({ s: s, level: p["名前"], cls: "b-fu" }); });
+      p["制度"].forEach(function (s) { out.push({ s: s, level: p["名前"], cls: "b-fu", date: p["確認日"] }); });
       var c = cityData();
-      if (c && c["制度"]) c["制度"].forEach(function (s) { out.push({ s: s, level: c["名前"], cls: "b-shi" }); });
+      if (c && c["制度"]) c["制度"].forEach(function (s) { out.push({ s: s, level: c["名前"], cls: "b-shi", date: c["確認日"] }); });
     }
     // 市町村のほうに詳しい案内がある制度は、国や都道府県の同じ制度を隠す
     var hide = {};
@@ -332,6 +338,10 @@
   function kindLabel(kind) {
     for (var i = 0; i < KINDS.length; i++) if (KINDS[i].match.indexOf(kind) >= 0) return KINDS[i];
     return KINDS[3];
+  }
+  function jpDate(d) {
+    var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(d || "");
+    return m ? m[1] + "年" + Number(m[2]) + "月" + Number(m[3]) + "日" : (d || "");
   }
   function badge(text, cls) { var b = document.createElement("span"); b.className = "badge " + cls; b.textContent = text; return b; }
   function row(dl, k, v) {
@@ -347,6 +357,7 @@
     var bs = document.createElement("span"); bs.className = "badges";
     bs.appendChild(badge(kindLabel(s["種類"]).label, "b-kind"));
     bs.appendChild(badge(item.level, item.cls));
+    if (s["運営"] === "団体") bs.appendChild(badge("団体・NPOの支援", "b-dan"));
     if (s["受付状況"] === "終了") bs.appendChild(badge("今年の受付は終了", "b-end"));
     if (s["確認"] !== "検索で確認") bs.appendChild(badge("内容確認中", "b-check"));
     sm.appendChild(bs);
@@ -357,6 +368,7 @@
     row(dl, "対象になる人", s["対象"]);
     row(dl, "金額・内容", s["金額"]);
     row(dl, "どこに申し込むか", s["申請先"]);
+    if (item.date) row(dl, "この情報を調べた日", jpDate(item.date));
     body.appendChild(dl);
     if (s.url && /^https:\/\//.test(s.url)) {
       var a = document.createElement("a"); a.className = "link"; a.href = s.url; a.target = "_blank"; a.rel = "noopener noreferrer";
@@ -379,6 +391,16 @@
     });
   }
 
+  function datesLine() {
+    var parts = ["国の制度は " + jpDate(D["国"]["確認日"])];
+    var c = cityData();
+    if (state.city) {
+      var p = D["都道府県"][state.pref];
+      parts.push(p["名前"] + "の制度は " + jpDate(p["確認日"]));
+      if (c && c["制度"]) parts.push(c["名前"] + "の制度は " + jpDate(c["確認日"]));
+    }
+    return " " + parts.join("、") + " に調べた情報です。";
+  }
   function draw() {
     single($("age"), AGES, "age");
     single($("work"), WORKS, "work");
@@ -412,7 +434,7 @@
       return;
     }
     $("resTitle").textContent = "当てはまりそうな制度は " + matched.length + " 件です";
-    $("resLead").textContent = (state.city ? "" : "市町村を選んでいないので、国の制度だけを表示しています。") + "制度の名前を押すと、対象・金額・申し込み先が開きます。";
+    $("resLead").textContent = (state.city ? "" : "市町村を選んでいないので、国の制度だけを表示しています。") + "制度の名前を押すと、対象・金額・申し込み先が開きます。" + datesLine();
 
     KINDS.forEach(function (k) {
       var n = matched.filter(function (it) { return kindLabel(it.s["種類"]).id === k.id; }).length;
@@ -447,7 +469,7 @@
     state.age = null; state.work = null; state.situ = {}; state.kids = {}; state.kind = null;
     draw(); window.scrollTo(0, 0);
   });
-  $("asof").textContent = "このページの情報は " + D["国"]["確認日"] + " 時点で調べたものです。";
+  $("asof").textContent = "調べた日は、結果の上と、それぞれの制度を開いた中に書いています。";
   fillCity();
   draw();
 })();
